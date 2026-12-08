@@ -25,3 +25,21 @@
 // - დააბრუნე გადაცემული ფუნქციის შესრულების შედეგი.
 // - execute არ უნდა იყოს დამოკიდებული კონკრეტულ Callback-ზე.
 // ამოცანა აერთიანებს Function Objects-ს, First-Class Functions-ს, Mutation-ს, Function References-სა და Return Values-ს.
+
+function greet() {
+  return "Hello";
+}
+
+function sayBye() {
+  return "Goodbye";
+}
+
+function execute(fun) {
+  execute.count = execute.count + 1;
+  return fun();
+}
+execute.count = 0;
+
+console.log(execute(greet));
+console.log(execute(sayBye));
+console.log(execute.count);
