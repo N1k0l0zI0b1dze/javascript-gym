@@ -1,24 +1,20 @@
-const tasks = {
-  double: function (num) {
-    return num * 2;
-  },
-
-  square: function (num) {
-    return num * num;
-  },
-
-  increment: function (num) {
-    return num + 1;
-  },
+const prices = {
+  apple: 3,
+  bread: 2,
+  milk: 5,
+  water: 0,
 };
 
-executeTask.successfullyExectuted = 0;
-function executeTask(tasks, task) {
-  if (typeof tasks[task] === "undefined") {
-    return -1;
+function calculateBasket(prices, ...args) {
+  const calculated = { total: 0, count: 0 };
+
+  for (let i = 0; i < args.length; i++) {
+    if (typeof prices[args[i]] !== "undefined") {
+      console.log(prices[args[i]]);
+    }
   }
-  return typeof tasks[task];
+
+  return calculated;
 }
 
-console.log(executeTask(tasks, "double"));
-console.log(executeTask(tasks, "minus"));
+console.log(calculateBasket(prices, "apple", "milk", "juice"));
