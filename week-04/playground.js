@@ -6,11 +6,11 @@ const prices = {
 };
 
 function calculateBasket(prices, ...args) {
-  const calculated = { total: 0, count: 0 };
+  const calculated = {};
 
   for (let i = 0; i < args.length; i++) {
     if (typeof prices[args[i]] !== "undefined") {
-      console.log(prices[args[i]]);
+      console.log(args[i] + " " + prices[args[i]]);
     }
   }
 
