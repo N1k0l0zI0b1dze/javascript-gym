@@ -1,17 +1,9 @@
-function makeGreeting(language) {
-  return function (firstname, lastname) {
-    if (language === "en") {
-      console.log("Hello " + firstname + " " + lastname);
-    }
+const preferences = [
+  { key: "theme", value: "dark" },
+  { key: "notifications", value: false },
+  { key: "volume", value: 0 },
+  { key: "language" },
+  { key: "username", value: "" },
+];
 
-    if (language === "es") {
-      console.log("Hola " + firstname + " " + lastname);
-    }
-  };
-}
-
-var greetEnglish = makeGreeting("en");
-var greetSpanish = makeGreeting("es");
-
-greetEnglish("Jhon", "Doe");
-greetSpanish("Jhon", "Doe");
+console.log(typeof preferences[3].value);
