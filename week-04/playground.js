@@ -1,10 +1,16 @@
-function execute(...args) {
-  console.log(args);
+const permissions = {
+  read: true,
+  write: false,
+  edit: true,
+  delete: false,
+};
 
-  if (typeof args === "object") {
-    return true;
+function checkPermissions(permissions, ...actions) {
+  const obj = { allowed: [], denied: [], unknown: [] };
+
+  for (let i = 0; i < actions.length; i++) {
+    console.log(permissions[actions[i]]);
   }
 }
 
-console.log(execute(10, 20));
-// 30
+console.log(checkPermissions(permissions, "read", "write", "edit", "share"));
