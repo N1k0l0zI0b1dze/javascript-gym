@@ -1,9 +1,10 @@
-const preferences = [
-  { key: "theme", value: "dark" },
-  { key: "notifications", value: false },
-  { key: "volume", value: 0 },
-  { key: "language" },
-  { key: "username", value: "" },
-];
+function execute(...args) {
+  console.log(args);
 
-console.log(typeof preferences[3].value);
+  if (typeof args === "object") {
+    return true;
+  }
+}
+
+console.log(execute(10, 20));
+// 30
