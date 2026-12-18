@@ -33,9 +33,6 @@ function sendPush(message) {
 
 dispatchEvent.count = 0;
 function dispatchEvent(message = "No message", ...handlers) {
-  if (!message) {
-    return "No message";
-  }
   const arr = [];
 
   for (let i = 0; i < handlers.length; i++) {
