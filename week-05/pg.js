@@ -1,18 +1,20 @@
-const player = {
-  name: "Nick",
-  stats: {
-    wins: 10,
-    losses: 3,
-    draws: 2,
-  },
-};
+const settings = [
+  { key: "theme", value: "dark" },
+  { key: "volume", value: 0 },
+  { key: "notifications", value: false },
+  { key: "username", value: "" },
+  { key: "language" },
+  { key: "country", value: null },
+];
 
-function updatePlayerStats(player, stat, amount = 1) {
-  const updatedPlayer = { ...player };
+function normalizeSettings(settings, defaultValue = "Not specified") {
+  const obj = [];
 
-  return typeof updatedPlayer.stats[stat];
+  for (let i = 0; i < settings.length; i++) {
+    obj.push(typeof settings[i].value);
+  }
+
+  return obj;
 }
 
-const updated = updatePlayerStats(player, "ex", 5);
-
-console.log(updated);
+console.log(normalizeSettings(settings));
