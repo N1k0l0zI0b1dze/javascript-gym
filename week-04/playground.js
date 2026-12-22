@@ -1,16 +1,16 @@
-const permissions = {
-  read: true,
-  write: false,
-  edit: true,
-  delete: false,
+var person = {
+  firstName: "John",
+  lastName: "Doe",
+  getFullName: function () {
+    var fullName = this.firstName + " " + this.lastName;
+
+    return fullName;
+  },
 };
 
-function checkPermissions(permissions, ...actions) {
-  const obj = { allowed: [], denied: [], unknown: [] };
+var logName = function (lang1, lang2) {
+  console.log("Logged: " + this.getFullName());
+};
 
-  for (let i = 0; i < actions.length; i++) {
-    console.log(permissions[actions[i]]);
-  }
-}
+var logPersonName = logName.bind(person);
 
-console.log(checkPermissions(permissions, "read", "write", "edit", "share"));
