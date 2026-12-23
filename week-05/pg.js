@@ -1,20 +1,9 @@
-const settings = [
-  { key: "theme", value: "dark" },
-  { key: "volume", value: 0 },
-  { key: "notifications", value: false },
-  { key: "username", value: "" },
-  { key: "language" },
-  { key: "country", value: null },
-];
+const numbers = [1, 2, 3];
 
-function normalizeSettings(settings, defaultValue = "Not specified") {
-  const obj = [];
+const first = Object.getPrototypeOf(numbers);
+const second = Object.getPrototypeOf(first);
+const third = Object.getPrototypeOf(second);
 
-  for (let i = 0; i < settings.length; i++) {
-    obj.push(typeof settings[i].value);
-  }
-
-  return obj;
-}
-
-console.log(normalizeSettings(settings));
+console.log(first); // Array.prototype
+console.log(second); // Object.prototype
+console.log(third); // null
